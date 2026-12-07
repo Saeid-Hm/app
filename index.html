@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ النظام اللوني: أبيض + أخضر/أبيض/أسود العلم + نجوم حمراء + ذهب العرض ============ */
+/* ============ النظام اللوني ============ */
 :root{
   --bg:#FFFFFF; --paper:#F6FAF7; --surface:#FFFFFF; --raise:#F1F7F2;
   --ink:#0E1B16; --ink2:#22322B; --muted:#5A6B63; --faint:#8AA096;
   --line:#E2E9E4; --line2:#CFDCD4;
   --green:#007A3D; --green2:#0E9F57; --green3:#31C578; --teal:#0FA3A3;
-  --red:#CE1126; --red2:#E5484D; --gold:#E8A020; --amber:#F6B23C; --amber2:#FFD98A;
+  --red:#CE1126; --gold:#E8A020; --amber:#F6B23C; --amber2:#FFD98A;
   --blue:#2563EB; --indigo:#5B5BD6; --purple:#8B5CF6; --magenta:#D6409F; --tg:#229ED9;
   --ok:#0E9F57; --warn:#E8A020; --danger:#CE1126; --info:#2563EB;
   --fd:'Cairo',Tahoma,sans-serif; --fb:'Tajawal',Tahoma,sans-serif;
@@ -30,11 +30,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
-body{
-  font-family:var(--fb); background:var(--bg); color:var(--ink);
-  padding-top:var(--nav-h); line-height:1.75; font-size:16px;
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);padding-top:var(--nav-h);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--green);color:#fff}
 :focus-visible{outline:2.5px solid var(--green);outline-offset:2px;border-radius:8px}
 ::-webkit-scrollbar{width:12px;height:9px}
@@ -48,33 +44,31 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 h1,h2,h3,h4{font-family:var(--fd);line-height:1.35;color:var(--ink)}
 .ic{width:22px;height:22px;flex:none}
 
-/* ============ طبقات الخلفية ============ */
+/* ============ طبقات الخلفية (مخفّفة للأداء) ============ */
 .bg-stack{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bg-aurora{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
-.au1{width:52vw;height:52vw;top:-18vw;inset-inline-start:-14vw;background:radial-gradient(circle,#C9F0DA,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
-.au2{width:44vw;height:44vw;bottom:-16vw;inset-inline-end:-12vw;background:radial-gradient(circle,#FFE9C2,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
-.au3{width:36vw;height:36vw;top:34%;inset-inline-end:22%;background:radial-gradient(circle,#D4F1F1,transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(6vw,5vh) scale(1.12)}}
-@keyframes drift2{to{transform:translate(-5vw,-6vh) scale(1.08)}}
-.bg-flag{position:absolute;top:50%;left:50%;width:min(88vmin,900px);transform:translate(-50%,-50%);opacity:.055;animation:breathe 14s ease-in-out infinite}
-@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.035)}}
-.bg-grain{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.6'/></svg>")}
-.fly-flag{position:absolute;opacity:.5;animation:fly var(--t,20s) ease-in-out var(--dl,0s) infinite alternate;filter:drop-shadow(0 3px 6px rgba(0,60,30,.18))}
-.fly-flag svg{animation:sway 3.6s ease-in-out infinite;transform-origin:50% 20%}
+.bg-aurora{position:absolute;border-radius:50%;filter:blur(34px);opacity:.42}
+.au1{width:52vw;height:52vw;top:-18vw;inset-inline-start:-14vw;background:radial-gradient(circle,#C9F0DA,transparent 68%);animation:drift1 30s ease-in-out infinite alternate}
+.au2{width:44vw;height:44vw;bottom:-16vw;inset-inline-end:-12vw;background:radial-gradient(circle,#FFE9C2,transparent 68%);animation:drift2 36s ease-in-out infinite alternate}
+.au3{width:36vw;height:36vw;top:34%;inset-inline-end:22%;background:radial-gradient(circle,#D4F1F1,transparent 68%);animation:drift1 42s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(5vw,4vh) scale(1.1)}}
+@keyframes drift2{to{transform:translate(-4vw,-5vh) scale(1.07)}}
+.bg-flag{position:absolute;top:50%;left:50%;width:min(88vmin,900px);transform:translate(-50%,-50%);opacity:.05;animation:breathe 16s ease-in-out infinite}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.03)}}
+.bg-grain{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.6'/></svg>")}
+/* أعلام صغيرة: عدد أقل + شفافية أعلى + بدون ظلال */
+.fly-flag{position:absolute;opacity:.3;animation:fly var(--t,24s) ease-in-out var(--dl,0s) infinite alternate}
+.fly-flag svg{animation:sway 4.6s ease-in-out infinite;transform-origin:50% 20%}
+.fly-flag.fm{display:none}
 @keyframes fly{
-  0%{transform:translate(0,0) rotate(-5deg)}
-  50%{transform:translate(var(--dx,30px),var(--dy,-46px)) rotate(4deg)}
-  100%{transform:translate(calc(var(--dx,30px)*-.6),calc(var(--dy,-46px)*1.5)) rotate(-3deg)}
+  0%{transform:translate(0,0) rotate(-4deg)}
+  50%{transform:translate(var(--dx,24px),var(--dy,-36px)) rotate(3deg)}
+  100%{transform:translate(calc(var(--dx,24px)*-.6),calc(var(--dy,-36px)*1.4)) rotate(-3deg)}
 }
-@keyframes sway{50%{transform:rotate(6deg) skewX(-3deg)}}
+@keyframes sway{50%{transform:rotate(5deg) skewX(-2deg)}}
 main,header,footer{position:relative;z-index:1}
 
-/* ============ الشريط العلوي الثابت + التبويبات ============ */
-header{
-  position:fixed;top:0;inset-inline:0;z-index:60;height:var(--nav-h);
-  background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1.5px solid var(--line);transition:box-shadow .3s;
-}
+/* ============ الشريط العلوي + التبويبات ============ */
+header{position:fixed;top:0;inset-inline:0;z-index:60;height:var(--nav-h);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1.5px solid var(--line);transition:box-shadow .3s}
 header.scrolled{box-shadow:0 8px 26px -14px rgba(0,90,45,.25)}
 .nav-in{max-width:1200px;margin:auto;height:100%;display:flex;align-items:center;gap:18px;padding:0 20px}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
@@ -83,10 +77,7 @@ header.scrolled{box-shadow:0 8px 26px -14px rgba(0,90,45,.25)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo-mark .core{position:absolute;inset:0}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand-txt b{font-family:var(--fd);font-weight:900;font-size:19px;letter-spacing:.2px;
-  background:linear-gradient(100deg,var(--green) 20%,var(--teal) 42%,var(--green3) 50%,var(--green) 62%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 5.5s linear infinite}
+.brand-txt b{font-family:var(--fd);font-weight:900;font-size:19px;letter-spacing:.2px;background:linear-gradient(100deg,var(--green) 20%,var(--teal) 42%,var(--green3) 50%,var(--green) 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5.5s linear infinite}
 @keyframes shine{to{background-position:-220% 0}}
 .brand-txt span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:2.5px}
 .tabs{display:flex;gap:4px;margin-inline:auto;background:var(--raise);border:1.5px solid var(--line);border-radius:999px;padding:4px}
@@ -106,8 +97,6 @@ header.scrolled{box-shadow:0 8px 26px -14px rgba(0,90,45,.25)}
 .btn:active{transform:scale(.965)}
 .btn-green{background:linear-gradient(120deg,var(--green),var(--green2) 60%,var(--teal));color:#fff;box-shadow:0 12px 26px -10px rgba(0,122,61,.55)}
 .btn-green:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(0,122,61,.6)}
-.btn-gold{background:linear-gradient(120deg,var(--gold),var(--amber));color:#3D2800;box-shadow:0 12px 26px -10px rgba(232,160,32,.55)}
-.btn-gold:hover{transform:translateY(-3px)}
 .btn-tg{background:linear-gradient(135deg,#2AABEE,#1E96C8);color:#fff;box-shadow:0 12px 26px -10px rgba(34,158,217,.55)}
 .btn-tg:hover{transform:translateY(-3px)}
 .btn-ghost{background:#fff;border-color:var(--line2);color:var(--green)}
@@ -130,15 +119,19 @@ section{padding:56px 0}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
-/* ============ الرئيسية ============ */
+/* ============ الرئيسية + لوحة الترحيب المحمية ============ */
 .hero{padding:64px 0 30px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-.salam{font-family:var(--fd);font-weight:900;font-size:clamp(26px,4.4vw,44px);line-height:1.4;color:var(--ink)}
+.welcome-card{background:#FFFFFF;border:1.5px solid var(--line);border-inline-start:6px solid var(--green);border-radius:22px;padding:26px 28px 22px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.welcome-card::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold) 55%,var(--red))}
+.wc-stars{display:flex;gap:5px;margin-bottom:10px}
+.wc-stars svg{width:14px;height:14px;color:var(--red)}
+.salam{font-family:var(--fd);font-weight:900;font-size:clamp(24px,4vw,40px);line-height:1.4;color:var(--ink)}
 .salam .hl{color:var(--green);position:relative;white-space:nowrap}
-.salam .hl::after{content:"";position:absolute;bottom:4px;inset-inline:0;height:9px;background:linear-gradient(90deg,rgba(206,17,38,.22),rgba(0,122,61,.22));border-radius:99px;z-index:-1}
+.salam .hl::after{content:"";position:absolute;bottom:4px;inset-inline:0;height:9px;background:linear-gradient(90deg,rgba(206,17,38,.2),rgba(0,122,61,.2));border-radius:99px;z-index:-1}
 .salat-line{font-family:var(--fd);font-weight:800;font-size:clamp(15px,2vw,19px);color:#9A6B10;margin-top:8px;display:flex;align-items:center;gap:9px}
 .salat-line .ic{width:16px;height:16px;color:var(--green2);flex:none}
-.hamd{font-family:var(--fd);font-weight:800;font-size:clamp(17px,2.4vw,23px);color:var(--green);margin-top:10px;display:flex;align-items:center;gap:10px}
+.hamd{font-family:var(--fd);font-weight:800;font-size:clamp(16px,2.2vw,22px);color:var(--green);margin-top:10px;display:flex;align-items:center;gap:10px}
 .hamd .ic{color:var(--gold)}
 .slogan-box{margin-top:18px;min-height:64px;display:flex;align-items:center}
 .slogan{font-size:clamp(16px,2vw,20px);font-weight:700;color:var(--ink2);border-inline-start:4px solid var(--gold);padding-inline-start:16px;transition:opacity .5s,transform .5s}
@@ -299,8 +292,6 @@ section{padding:56px 0}
 .single-shot figure{cursor:pointer;transition:.3s}
 .single-shot figure:hover{transform:translateY(-7px)}
 .single-shot figcaption{margin-top:12px;text-align:center;font-weight:800;font-size:13px;color:var(--ink2)}
-
-/* ===== لغة شاشات المعاينة ===== */
 .shot .sh-in{padding:26px 13px 12px;height:100%;display:flex;flex-direction:column;gap:9px;overflow:hidden}
 .sh-head{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:900;font-size:14.5px;color:var(--sh-ink,#0E1B16)}
 .sh-head .sh-ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;background:var(--sh-ac,#007A3D)}
@@ -321,7 +312,6 @@ section{padding:56px 0}
 .sh-btn .ic{width:11px;height:11px}
 .sh-btn.fill{background:var(--sh-ac,#007A3D);color:#fff}
 .sh-btn.line{border:1.6px solid var(--sh-ink,#0E1B16);color:var(--sh-ink,#0E1B16);background:#fff}
-.sh-btn.red{background:#CE1126;color:#fff}
 .sh-btn.tg{background:#229ED9;color:#fff}
 .sh-bar{height:6px;border-radius:99px;background:#EAF1EC;overflow:hidden}
 .sh-bar i{display:block;height:100%;border-radius:99px;background:var(--sh-ac,#007A3D)}
@@ -367,10 +357,7 @@ section{padding:56px 0}
 .sh-donut .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sh-donut .dc b{font-size:12px;font-family:var(--fd)}
 .sh-donut .dc span{font-size:7.5px;color:#8AA096;font-weight:800}
-.sh-list .sh-line{border-bottom:1px dashed #EAF1EC}
-.sh-list .sh-line:last-child{border:none}
 .sh-badge{position:absolute;bottom:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:var(--sh-ac);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:900;font-size:13px;box-shadow:0 6px 14px -4px rgba(0,0,0,.35)}
-/* ===== شاشات HyberFiles الخمس ===== */
 .hf{--a-navy:#0A2A4A;--a-mint:#C9FBEA;--a-teal:#12B5A0;--a-amber:#F6A21E;--a-blue:#3D8BFD;--a-red:#F04A55;--a-purple:#8B5CF6;--a-indigo:#5B5BD6;--a-line:#D7E3EC;color:var(--a-navy)}
 .hf .tabs{display:flex;border:1.6px solid var(--a-navy);border-radius:999px;overflow:hidden;background:#fff;flex:none}
 .hf .tabs span{flex:1;text-align:center;padding:9px 1px;font-size:10.5px;font-weight:800;border-inline-start:1.6px solid var(--a-navy);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
@@ -493,22 +480,30 @@ section{padding:56px 0}
 .privacy-note{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:16px;background:var(--raise);border:1.5px solid var(--line);border-radius:12px;padding:11px 16px}
 .privacy-note .ic{width:16px;height:16px;color:var(--green);flex:none}
 
-/* ============ حول وتواصل ============ */
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
-.contact-card{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;transition:.25s;box-shadow:var(--sh)}
+/* ============ حول وتواصل: عمود وسطي ============ */
+.about-center{max-width:780px;margin:auto;display:flex;flex-direction:column;gap:26px;align-items:center;text-align:center}
+.about-intro{width:100%;text-align:center;border-inline-start:1.5px solid var(--line);border-top:5px solid var(--green);background:linear-gradient(180deg,#F3FAF5,#fff)}
+.about-intro .salam2{font-size:clamp(19px,2.6vw,24px)}
+.about-intro .salat-line{justify-content:center}
+.about-list{display:flex;flex-direction:column;gap:12px;width:100%}
+.about-list li{display:flex;gap:11px;align-items:flex-start;justify-content:center;text-align:center;font-size:14.5px;color:var(--ink2);list-style:none}
+.about-list .ic{width:19px;height:19px;color:var(--green);margin-top:3px;flex:none}
+.about-logo{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.about-logo .logo-mark{width:84px;height:84px}
+.about-logo .al-name{font-family:var(--fd);font-weight:900;font-size:clamp(24px,3.4vw,32px);background:linear-gradient(100deg,var(--green) 20%,var(--teal) 42%,var(--green3) 50%,var(--green) 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5.5s linear infinite}
+.about-logo .al-sub{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:2px}
+.contact-grid{width:100%;max-width:620px}
+.contact-card{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;transition:.25s;box-shadow:var(--sh);text-align:start}
 .contact-card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
 .contact-card .c-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
 .contact-card .c-ic .ic{width:26px;height:26px}
 .contact-card h3{font-size:16px}
 .contact-card p{font-size:13px;color:var(--muted);direction:ltr;text-align:right}
 .contact-card .go-ic{margin-inline-start:auto;color:var(--faint)}
-.about-flag{border-radius:16px;overflow:hidden;box-shadow:var(--sh2);border:1.5px solid var(--line)}
-.about-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
-.about-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink2);list-style:none}
-.about-list .ic{width:19px;height:19px;color:var(--green);margin-top:3px;flex:none}
+.about-flag{width:100%;max-width:520px;border-radius:16px;overflow:hidden;box-shadow:var(--sh2);border:1.5px solid var(--line)}
 
 /* ============ Lightbox ============ */
-.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(10,25,17,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:20px}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(10,25,17,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:20px}
 .lb.on{display:flex;animation:lbIn .3s}
 @keyframes lbIn{from{opacity:0}}
 .lb-inner{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
@@ -544,13 +539,12 @@ footer{border-top:1.5px solid var(--line);background:linear-gradient(180deg,#fff
 .foot-chip b{color:var(--green);font-family:var(--fd)}
 .copy-line{width:100%;text-align:center;color:var(--faint);font-size:12px;font-weight:700;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line2)}
 
-/* ============ استجابة ============ */
+/* ============ استجابة + تخفيف الهاتف ============ */
 @media (max-width:1020px){
   .g4{grid-template-columns:repeat(2,1fr)}
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .hero-phone{order:2}
   .stat-cards{grid-template-columns:repeat(2,1fr)}
-  .about-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   :root{--nav-h:118px}
@@ -576,11 +570,22 @@ footer{border-top:1.5px solid var(--line);background:linear-gradient(180deg,#fff
   .cz-row .czl{width:80px;font-size:12px}
   .cta-band{padding:28px 22px}
   .float-chip{display:none}
-  .hero{padding-top:36px}
+  .hero{padding-top:32px}
+  .welcome-card{padding:20px 18px 16px}
   .lb-prev{inset-inline-start:8px}
   .lb-next{inset-inline-end:8px}
   .lb-btn{width:40px;height:40px}
   .pn-btn{max-width:100%;flex:1}
+  /* أداء الهاتف: بلا بلور ثقيل، أعلام أقل وأخف */
+  header{background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .lb{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bg-aurora{filter:none;opacity:.38}
+  .bg-flag{animation:none;opacity:.045}
+  .fly-flag.fd{display:none}
+  .fly-flag.fm{display:block;opacity:.22}
+  .fly-flag svg{animation-duration:6s}
+  .badge.gold,.hbadge.gold,.offer-banner .leaf{animation:none}
+  .hero-phone .phone{animation:none;transform:rotate(-2deg)}
 }
 @media (max-width:400px){
   .g4{grid-template-columns:1fr}
@@ -633,25 +638,28 @@ footer{border-top:1.5px solid var(--line);background:linear-gradient(180deg,#fff
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <h1 class="salam rv">السلام عليكم <span class="hl">ورحمة الله</span> وبركاته</h1>
-        <p class="salat-line rv" style="--d:.07s">
-          <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>
-          والصلاة والسلام على رسول الله.
-        </p>
-        <div class="hamd rv" style="--d:.13s">
-          <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>
-          الحمد لله، تم الانتهاء من هذه التطبيقات
+        <div class="welcome-card rv">
+          <div class="wc-stars" id="wcStars"></div>
+          <h1 class="salam">السلام عليكم <span class="hl">ورحمة الله</span> وبركاته</h1>
+          <p class="salat-line">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>
+            والصلاة والسلام على رسول الله.
+          </p>
+          <div class="hamd">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>
+            الحمد لله، تم الانتهاء من هذه التطبيقات
+          </div>
         </div>
-        <div class="slogan-box rv" style="--d:.2s"><p class="slogan" id="slogan">مساحة أكبر... سرعة أعلى... خصوصية لا تُساوَم.</p></div>
-        <p class="hero-lead rv" style="--d:.26s">12 تطبيق أندرويد صمّمتها بعناية لتخدم يومك: إدارة ملفاتك، تنظيم وقتك ومالك وأهدافك، ومراسلة أنيقة — كلها تعمل على جهازك وتحترم خصوصيتك.</p>
-        <div class="hero-cta rv" style="--d:.32s">
+        <div class="slogan-box rv" style="--d:.14s"><p class="slogan" id="slogan">مساحة أكبر... سرعة أعلى... خصوصية لا تُساوَم.</p></div>
+        <p class="hero-lead rv" style="--d:.2s">12 تطبيق أندرويد صمّمتها بعناية لتخدم يومك: إدارة ملفاتك، تنظيم وقتك ومالك وأهدافك، ومراسلة أنيقة — كلها تعمل على جهازك وتحترم خصوصيتك.</p>
+        <div class="hero-cta rv" style="--d:.26s">
           <a class="btn btn-green" href="#/apps">تصفّح التطبيقات الاثني عشر
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
           <a class="btn btn-ghost" href="https://t.me/H_yber_Management" target="_blank" rel="noopener">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
             القناة الرسمية</a>
         </div>
-        <div class="hero-badges rv" style="--d:.38s">
+        <div class="hero-badges rv" style="--d:.32s">
           <span class="hbadge gold">🍁 جميع التطبيقات مجانية لفترة محدودة</span>
           <span class="hbadge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>خصوصية تامة</span>
           <span class="hbadge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7Z" fill="currentColor" stroke="none"/></svg>سرعة وخفّة</span>
@@ -780,42 +788,42 @@ footer{border-top:1.5px solid var(--line);background:linear-gradient(180deg,#fff
   </div></section>
 </div>
 
-<!-- ================= حول وتواصل ================= -->
+<!-- ================= حول وتواصل: وسط الشاشة ================= -->
 <div class="view" id="view-about">
   <section><div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow"><span class="dot"></span>من وراء التطبيقات</span><h2>H-yber Management</h2></div>
-    <div class="about-grid">
-      <div class="rv">
-        <div class="intro-card">
-          <div class="salam2">السلام عليكم ورحمة الله وبركاته 🌿</div>
-          <p class="salat-line">
-            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>
-            والصلاة والسلام على رسول الله.
-          </p>
-          <p>الحمد لله، تم الانتهاء من تصميم وتطوير هذه التطبيقات الاثني عشر. أنشرها هنا لتصلكم بسهولة: شرح واضح لكل تطبيق، صور من واجهاته، ورابط تحميل واحد موثوق يقود إلى القناة الرسمية على تيليجرام.</p>
-          <p>أدوات خفيفة وسريعة تعمل على جهازك، وتحترم خصوصيتك.</p>
-        </div>
-        <ul class="about-list">
-          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>التحميل حصراً عبر منشورات القناة الرسمية — لا روابط مختصرة ولا وسطاء.</li>
-          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>جميع التطبيقات 🍁 مجانية لفترة محدودة — اغتنم الفترة وحمّل ما يناسبك.</li>
-          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>اقتراحاتكم مرحّب بها وتصل إلى الإصدارات القادمة مباشرة.</li>
-        </ul>
-        <div class="grid g2" style="margin-top:22px">
-          <a class="contact-card" href="https://t.me/H_yber_Management" target="_blank" rel="noopener">
-            <span class="c-ic" style="background:linear-gradient(135deg,#2AABEE,#1E96C8)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
-            <span><h3>قناة تيليجرام الرسمية</h3><p>t.me/H_yber_Management</p></span>
-            <svg class="ic go-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-          <a class="contact-card" href="https://wa.me/12295177302" target="_blank" rel="noopener">
-            <span class="c-ic" style="background:linear-gradient(135deg,#25D366,#128C7E)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>
-            <span><h3>تواصل واتساب</h3><p>0012295177302</p></span>
-            <svg class="ic go-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-        </div>
+    <div class="about-center">
+      <div class="intro-card about-intro rv">
+        <div class="salam2">السلام عليكم ورحمة الله وبركاته 🌿</div>
+        <p class="salat-line">
+          <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>
+          والصلاة والسلام على رسول الله.
+        </p>
+        <p>الحمد لله، تم الانتهاء من تصميم وتطوير هذه التطبيقات الاثني عشر. أنشرها هنا لتصلكم بسهولة: شرح واضح لكل تطبيق، صور من واجهاته، ورابط تحميل واحد موثوق يقود إلى القناة الرسمية على تيليجرام.</p>
+        <p>أدوات خفيفة وسريعة تعمل على جهازك، وتحترم خصوصيتك.</p>
       </div>
-      <div class="rv" style="--d:.15s">
-        <div class="about-flag" id="aboutFlag"></div>
+      <ul class="about-list rv" style="--d:.1s">
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>التحميل حصراً عبر منشورات القناة الرسمية — لا روابط مختصرة ولا وسطاء.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>جميع التطبيقات 🍁 مجانية لفترة محدودة — اغتنم الفترة وحمّل ما يناسبك.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>اقتراحاتكم مرحّب بها وتصل إلى الإصدارات القادمة مباشرة.</li>
+      </ul>
+      <div class="about-logo rv" style="--d:.16s">
+        <span class="logo-mark" id="aboutLogo"></span>
+        <span class="al-name">H-yber Management</span>
+        <span class="al-sub">تطبيقات أندرويد صُممت بعناية</span>
       </div>
+      <div class="grid g2 contact-grid rv" style="--d:.22s">
+        <a class="contact-card" href="https://t.me/H_yber_Management" target="_blank" rel="noopener">
+          <span class="c-ic" style="background:linear-gradient(135deg,#2AABEE,#1E96C8)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+          <span><h3>قناة تيليجرام الرسمية</h3><p>t.me/H_yber_Management</p></span>
+          <svg class="ic go-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="contact-card" href="https://wa.me/12295177302" target="_blank" rel="noopener">
+          <span class="c-ic" style="background:linear-gradient(135deg,#25D366,#128C7E)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>
+          <span><h3>تواصل واتساب</h3><p>0012295177302</p></span>
+          <svg class="ic go-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <div class="about-flag rv" style="--d:.28s" id="aboutFlag"></div>
     </div>
   </div></section>
 </div>
@@ -885,13 +893,11 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v5"/>',
 doc:'<path d="M6 2h9l5 5v15H6Z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6"/>',
 image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
 video:'<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4Z"/>',
-music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 zip:'<path d="M6 2h9l5 5v15H6Z"/><path d="M15 2v5h5"/><path d="M10 4h2M10 7h2M10 10h2M10 13h2"/>',
 scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
 wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/>',
 broom:'<path d="M12 3v5"/><path d="M7 8h10v4H7z"/><path d="M6 12h12l1.2 7H4.8Z"/><path d="M9 19v2M12 19v2M15 19v2"/>',
 sort:'<path d="M4 6h16M6 12h12M9 18h6"/>',
-trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 pie:'<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10Z"/>',
 device:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 sd:'<path d="M7 2h8l4 4v16H7z"/><path d="M10 2v4M13 2v4M16 4v2"/>',
@@ -900,16 +906,14 @@ eye:'<path d="M2 12s3-8 10-8 10 8 10 8-3 8-10 8-10-8-10-8Z"/><circle cx="12" cy=
 home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
 wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
 pin:'<path d="M12 17v5"/><path d="M9 3h6l1 7 2 2H6l2-2Z"/>',
-bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
 calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
 ext:'<path d="M7 17 17 7M7 7h10v10"/>',
 back:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
-fingerprint:'<path d="M7 12a5 5 0 0 1 10 0c0 3-.5 5.5-1.5 8"/><path d="M12 12v2c0 2.5-.4 4.8-1.2 7"/><path d="M3.5 9A9 9 0 0 1 20.5 9"/>',
 star:'<path fill="currentColor" stroke="none" d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7Z"/>'
 };
 const ic=(n,st='')=>`<svg class="ic" style="${st}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.spark}</svg>`;
 
-/* ================= علم سوريا: أخضر/أبيض/أسود + 3 نجوم حمراء ================= */
+/* ================= علم سوريا ================= */
 function starPts(cx,cy,R,r){let p=[];for(let i=0;i<10;i++){const a=(-90+i*36)*Math.PI/180,rad=i%2?r:R;p.push((cx+rad*Math.cos(a)).toFixed(1)+','+(cy+rad*Math.sin(a)).toFixed(1));}return p.join(' ');}
 function flagSVG(w){const s=[225,450,675].map(x=>`<polygon points="${starPts(x,300,58,23)}" fill="#CE1126"/>`).join('');
 return `<svg viewBox="0 0 900 600" width="${w||'100%'}" role="img" aria-label="علم سوريا"><rect width="900" height="200" fill="#007A3D"/><rect y="200" width="900" height="200" fill="#FFFFFF"/><rect y="400" width="900" height="200" fill="#000000"/>${s}<rect width="900" height="600" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="4"/></svg>`;}
@@ -918,15 +922,22 @@ document.getElementById('headFlag').innerHTML=flagSVG();
 document.getElementById('footFlag').innerHTML=flagSVG();
 document.getElementById('aboutFlag').innerHTML=flagSVG();
 document.getElementById('ctaStars').innerHTML=[0,1,2].map(()=>`<svg viewBox="0 0 24 24" fill="currentColor">${P.star}</svg>`).join('');
-(function(){const host=document.getElementById('flyFlags');const spots=[[4,12],[14,72],[26,30],[38,86],[52,8],[63,58],[74,24],[85,78],[93,40],[8,45],[47,44],[90,10]];
-host.innerHTML=spots.map(([x,y],i)=>{const sz=18+((i*7)%16);return `<span class="fly-flag" style="left:${x}%;top:${y}%;width:${sz}px;--t:${16+(i*3)%14}s;--dl:${-(i*1.7)}s;--dx:${(i%2?1:-1)*(22+i*4)}px;--dy:${-(30+(i*9)%40)}px">${flagSVG()}</span>`;}).join('');})();
+document.getElementById('wcStars').innerHTML=[0,1,2].map(()=>`<svg viewBox="0 0 24 24" fill="currentColor">${P.star}</svg>`).join('');
+/* أعلام صغيرة: 6 للحاسوب (يسار/أسفل فقط) + 4 للهاتف (أسفل فقط) — لا تمر خلف الترحيب */
+(function(){const host=document.getElementById('flyFlags');
+const desk=[[3,14],[6,44],[12,72],[26,88],[34,26],[40,60]];
+const mob=[[4,70],[88,76],[12,91],[80,94]];
+const mk=([x,y],i,cls)=>{const sz=16+((i*5)%10);return `<span class="fly-flag ${cls}" style="left:${x}%;top:${y}%;width:${sz}px;--t:${22+(i*4)%12}s;--dl:${-(i*2.3)}s;--dx:${(i%2?1:-1)*(18+i*3)}px;--dy:${-(24+(i*7)%30)}px">${flagSVG()}</span>`;};
+host.innerHTML=desk.map((p,i)=>mk(p,i,'fd')).join('')+mob.map((p,i)=>mk(p,i,'fm')).join('');})();
 
-/* ================= الشعار المتحرك ================= */
-document.getElementById('logoMark').innerHTML=`
+/* ================= الشعار المتحرك (رأس + حول) ================= */
+function logoHTML(gid){return `
 <svg class="orbit" viewBox="0 0 54 54" fill="none"><circle cx="27" cy="27" r="25" stroke="#0E9F57" stroke-width="1.6" stroke-dasharray="4 7" opacity=".65"/><circle cx="27" cy="2" r="3" fill="#CE1126"/><circle cx="52" cy="27" r="2.2" fill="#E8A020"/></svg>
-<svg class="core" viewBox="0 0 46 46"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#007A3D"/><stop offset=".6" stop-color="#0E9F57"/><stop offset="1" stop-color="#0FA3A3"/></linearGradient></defs><rect x="3" y="3" width="40" height="40" rx="12" fill="url(#lg)"/><path d="M15 13v20M31 13v20M15 23h16" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><circle cx="23" cy="23" r="3.4" fill="#CE1126"/><circle cx="23" cy="23" r="3.4" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`;
+<svg class="core" viewBox="0 0 46 46"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#007A3D"/><stop offset=".6" stop-color="#0E9F57"/><stop offset="1" stop-color="#0FA3A3"/></linearGradient></defs><rect x="3" y="3" width="40" height="40" rx="12" fill="url(#${gid})"/><path d="M15 13v20M31 13v20M15 23h16" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><circle cx="23" cy="23" r="3.4" fill="#CE1126"/><circle cx="23" cy="23" r="3.4" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`;}
+document.getElementById('logoMark').innerHTML=logoHTML('lg');
+document.getElementById('aboutLogo').innerHTML=logoHTML('lg2');
 
-/* ================= بيانات التطبيقات الاثني عشر (من الدليل الرسمي بدقة) ================= */
+/* ================= بيانات التطبيقات الاثني عشر ================= */
 const TG='https://t.me/H_yber_Management';
 const CATS={files:{name:'ملفات ووسائط',color:'#007A3D'},prod:{name:'إنتاجية وأعمال',color:'#2563EB'},life:{name:'حياة يومية',color:'#E8A020'}};
 const APPS=[
@@ -1081,7 +1092,7 @@ const APPS=[
 ];
 APPS.forEach(a=>a.featCount=a.feats.length);
 
-/* ================= بناء شاشات المعاينة ================= */
+/* ================= شاشات المعاينة ================= */
 const SHW=300,SHH=620;
 const shHead=(a,sub)=>`<div class="sh-head"><span class="sh-ic">${ic(a.icon)}</span>${a.name}<small>${sub||''}</small></div>`;
 const chips=(arr,on)=>`<div class="sh-chips">${arr.map((c,i)=>`<span class="sh-chip${i===on?' on':''}">${c}</span>`).join('')}</div>`;
@@ -1142,7 +1153,7 @@ swot:a=>shHead(a,'مصفوفة المشروع')+`<div class="sh-2x2">
  +`<div class="sh-btns"><span class="sh-btn fill">${ic('doc')}تصدير PDF</span><span class="sh-btn tg">${ic('plane')}صورة واتساب</span></div><span class="sh-badge">S</span>`
 };
 
-/* ===== شاشات HyberFiles الخمس المطابقة للقطات ===== */
+/* ===== شاشات HyberFiles الخمس ===== */
 const HFW=360,HFH=780;
 const hfTabs=on=>`<div class="tabs">${['التحليل','التنظيف','المكررات','الفرز والاستعادة'].map((t,i)=>`<span class="${i===on?'on':''}">${t}${i===on?ic('check'):''}</span>`).join('')}</div>`;
 const hfToolsTabs=()=>`<div class="tabs">${['الخزنة','المهملات','المزامنة','المحولات'].map((t,i)=>`<span class="${i===3?'on':''}">${t}${i===3?ic('check'):''}</span>`).join('')}</div>`;
@@ -1197,10 +1208,10 @@ function phoneHTML(inner,w,h,pw){return `<div class="phone" style="--pw:${pw}"><
 const ro=new ResizeObserver(es=>{es.forEach(e=>{const s=e.target.querySelector('.shot');if(s)s.style.transform=`scale(${e.target.clientWidth/ +s.dataset.w})`;});});
 function refreshShots(){ro.disconnect();document.querySelectorAll('.shot-wrap').forEach(w=>{ro.observe(w);const s=w.querySelector('.shot');if(s)s.style.transform=`scale(${w.clientWidth/ +s.dataset.w})`;});}
 function appShots(a){return a.id==='hyberfiles'
- ? HF_SCREENS.map(s=>({cap:s.cap,sub:s.sub,real:true,html:phoneHTML(s.html(),HFW,HFH,'var(--pw,218px)')}))
- : [{cap:'معاينة توضيحية للواجهة',sub:'مبنية على وصف المطوّر — التصميم الفعلي داخل التطبيق',real:false,html:phoneHTML(PV[a.id](a),SHW,SHH,'var(--pw,240px)').replace('--sh-ac:var(--pac,#007A3D)',`--sh-ac:${a.ac}`)}];}
+ ? HF_SCREENS.map(s=>({cap:s.cap,sub:s.sub,html:phoneHTML(s.html(),HFW,HFH,'var(--pw,218px)')}))
+ : [{cap:'معاينة توضيحية للواجهة',sub:'مبنية على وصف المطوّر — التصميم الفعلي داخل التطبيق',html:phoneHTML(PV[a.id](a),SHW,SHH,'var(--pw,240px)').replace('--sh-ac:var(--pac,#007A3D)',`--sh-ac:${a.ac}`)}];}
 
-/* ================= تخزين محلي (عداد الزيارات) ================= */
+/* ================= تخزين محلي ================= */
 const LS={get(k,d){try{const v=localStorage.getItem('hyber_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('hyber_'+k,JSON.stringify(v));}catch(e){}}};
 LS.set('visits',LS.get('visits',0)+1);
 function bumpOpen(id){LS.set('opens',LS.get('opens',0)+1);const m=LS.get('per',{});m[id]=(m[id]||0)+1;LS.set('per',m);}
@@ -1213,11 +1224,11 @@ function paintLocal(){
  document.getElementById('footVisits').textContent=v;
 }
 
-/* ================= توست + نسخ + مشاركة ================= */
+/* ================= توست + نسخ ================= */
 function toast(msg,icon='check'){const t=document.createElement('div');t.className='toast';t.innerHTML=ic(icon)+msg;const h=document.getElementById('toasts');h.appendChild(t);while(h.children.length>3)h.firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320);},2400);}
 function copyText(txt,msg){const done=()=>toast(msg||'تم النسخ بنجاح');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}else fallback();function fallback(){const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('تعذّر النسخ — انسخ يدوياً','alert');}ta.remove();}}
 
-/* ================= عرض البطاقات ================= */
+/* ================= البطاقات ================= */
 function cardHTML(a,i){return `<article class="card app-card grid-anim" style="--ac:${a.ac};--d:${(i%8)*.06}s" data-open="${a.id}" tabindex="0" role="link" aria-label="فتح صفحة ${a.name}">
  <div style="display:flex;align-items:center;gap:12px"><span class="app-ic">${ic(a.icon)}</span><span><h3>${a.name}</h3><span class="lat">${a.lat.split('—')[0].trim()}</span></span></div>
  <p>${a.tag.split('—')[0].split(':')[0].slice(0,110)}…</p>
@@ -1313,7 +1324,7 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
 let swX=null;lb.addEventListener('pointerdown',e=>{swX=e.clientX;});
 lb.addEventListener('pointerup',e=>{if(swX===null)return;const dx=e.clientX-swX;swX=null;if(Math.abs(dx)>46)lbNav(dx>0?1:-1);});
 
-/* ================= الراوتر (تبويبات + صفحات التطبيقات) ================= */
+/* ================= الراوتر ================= */
 const VIEWS=['home','apps','stats','about','app'];
 function route(){
  const h=location.hash||'#/';let v='home',appId=null;
@@ -1358,7 +1369,7 @@ function buildCharts(){
  document.getElementById('featBars').innerHTML=APPS.map(a=>`<div class="bar-row" style="--bc:${a.ac}"><span class="bl">${a.name}</span><div class="bar-track"><div class="bar-fill" style="--w:${a.featCount/max*100}%"></div></div><b>${a.featCount}</b></div>`).join('');
 }
 
-/* ================= المراقبة: كشف + عدّادات + رسوم ================= */
+/* ================= المراقبة ================= */
 let rvIO,cntIO,chartIO;
 function observeRv(scope){(scope||document).querySelectorAll('.rv:not(.in)').forEach(el=>rvIO.observe(el));}
 function initObservers(){
@@ -1371,14 +1382,13 @@ function initObservers(){
  ['donutCard','czCard','barsCard'].forEach(id=>chartIO.observe(document.getElementById(id)));
 }
 
-/* ================= الشريط المتحرك + الشعارات الدوارة ================= */
+/* ================= الشريط المتحرك + الشعارات ================= */
 function buildMarquee(){const items=APPS.map(a=>`<button class="mq-item" style="--ac:${a.ac}" data-open="${a.id}">${ic(a.icon)}${a.name}</button>`).join('');
  document.getElementById('mqTrack').innerHTML=`<div style="display:flex;gap:14px">${items}</div><div style="display:flex;gap:14px" aria-hidden="true">${items}</div>`;}
 const SLOGANS=['مساحة أكبر... سرعة أعلى... خصوصية لا تُساوَم.','ترويسة جاهزة... قوالب متنوعة... ومراسلة أكثر أناقة.','هدف واضح... خطة قابلة للقياس... وإنجاز مستمر.','صوت أنقى... تحرير أسرع... وتسجيل بلا تشويش.','تحكّم أسهل... التزام أكبر... وراحة بال للوالدين.','تحليل أدق... رؤية أوضح... وقرارات أقوى لمشروعك.','تدوين أسرع... وصول فوري... ومرونة بلا حدود.'];
 let slIdx=0;setInterval(()=>{const el=document.getElementById('slogan');if(!document.getElementById('view-home').classList.contains('on'))return;
  el.classList.add('fade');setTimeout(()=>{slIdx=(slIdx+1)%SLOGANS.length;el.textContent=SLOGANS[slIdx];el.classList.remove('fade');},500);},4600);
 
-/* ================= ظل الشريط العلوي ================= */
 window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',scrollY>8);},{passive:true});
 
 /* ================= الإقلاع ================= */
